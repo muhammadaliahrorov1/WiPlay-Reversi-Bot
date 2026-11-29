@@ -1,0 +1,1 @@
+# WiPlay-Reversi-Bot
