@@ -24,11 +24,38 @@ jobs:
         with:
           gradle-version: 8.9
 
-      - name: Build APK
-        run: gradle assembleDebug
+      - name: Build unsigned release APK
+        run: gradle assembleRelease
+
+      - name: Align, sign (v1+v2+v3), and verify APK
+        run: |
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          UNSIGNED="app/build/outputs/apk/release/app-release-unsigned.apk"
+          ALIGNED="app/build/outputs/apk/release/app-release-aligned.apk"
+          FINAL="WiPlay-Reversi-Bot.apk"
+          KEYSTORE="/tmp/wiplay-signing.jks"
+
+          keytool -genkeypair -v \
+            -keystore "$KEYSTORE" \
+            -alias wiplay \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass android -keypass android \
+            -dname "CN=WiPlay Reversi Bot, OU=Mobile, O=WiPlay, L=Tashkent, S=Tashkent, C=UZ"
+
+          "$BUILD_TOOLS/zipalign" -p -f 4 "$UNSIGNED" "$ALIGNED"
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$KEYSTORE" --ks-key-alias wiplay \
+            --ks-pass pass:android --key-pass pass:android \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "$FINAL" "$ALIGNED"
+
+          "$BUILD_TOOLS/zipalign" -c -v 4 "$FINAL" | tail -n 5
+          "$BUILD_TOOLS/apksigner" verify --verbose "$FINAL"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: WiPlay-Reversi-Bot-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: WiPlay-Reversi-Bot.apk
