@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Emerald board centered inside 66dp safe zone (21..87) -->
+    <path
+        android:fillColor="#059669"
+        android:pathData="M29,24h50c2.76,0 5,2.24 5,5v50c0,2.76 -2.24,5 -5,5H29c-2.76,0 -5,-2.24 -5,-5V29c0,-2.76 2.24,-5 5,-5z" />
+    <!-- Subtle darker quadrants -->
+    <path
+        android:fillColor="#047857"
+        android:pathData="M54,24h25c2.76,0 5,2.24 5,5v25H54V24zM24,54h30v30H29c-2.76,0 -5,-2.24 -5,-5V54z" />
+    <!-- Grid divider lines -->
+    <path
+        android:strokeColor="#064E3B"
+        android:strokeWidth="2"
+        android:pathData="M54,24v60M24,54h60" />
+    <!-- White disc top-left -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M39,39m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
+    <!-- Black disc top-right -->
+    <path
+        android:fillColor="#1E293B"
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="1.2"
+        android:pathData="M69,39m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
+    <!-- Black disc bottom-left -->
+    <path
+        android:fillColor="#1E293B"
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="1.2"
+        android:pathData="M39,69m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
+    <!-- White disc bottom-right -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M69,69m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
+    <!-- Gold hint center dot -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M54,54m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+</vector>

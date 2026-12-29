@@ -142,10 +142,16 @@ public class ReversiBoardView extends View {
         int w = getWidth();
         int h = getHeight();
         float totalSize = Math.min(w, h);
+        if (totalSize <= 0f) {
+            return;
+        }
         float density = getResources().getDisplayMetrics().density;
 
         labelPadding = Math.max(18f * density, totalSize * 0.065f);
         float boardSize = totalSize - labelPadding * 2f;
+        if (boardSize <= 0f) {
+            return;
+        }
         cellSize = boardSize / ReversiEngine.SIZE;
         boardLeft = (w - boardSize) / 2f;
         boardTop = (h - boardSize) / 2f;
