@@ -35,7 +35,7 @@ jobs:
           BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
           UNSIGNED="app/build/outputs/apk/release/app-release-unsigned.apk"
           ALIGNED="app/build/outputs/apk/release/app-release-aligned.apk"
-          FINAL="WiPlay-Reversi-Bot.apk"
+          FINAL="WiPlay-Reversi-Bot-v1.4.apk"
           KEYSTORE="/tmp/wiplay-signing.jks"
 
           keytool -genkeypair -v \
@@ -61,16 +61,16 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: WiPlay-Reversi-Bot-APK
-          path: WiPlay-Reversi-Bot.apk
+          path: WiPlay-Reversi-Bot-v1.4.apk
 
-      - name: Publish APK to GitHub Release v1.3
+      - name: Publish APK to GitHub Release v1.4
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v1.3 >/dev/null 2>&1; then
-            gh release upload v1.3 WiPlay-Reversi-Bot.apk --clobber
+          if gh release view v1.4 >/dev/null 2>&1; then
+            gh release upload v1.4 WiPlay-Reversi-Bot-v1.4.apk --clobber
           else
-            gh release create v1.3 WiPlay-Reversi-Bot.apk \
-              --title "WiPlay Reversi Bot v1.3" \
-              --notes "To‘g‘ridan-to‘g‘ri yuklab olinadigan APK (ZIPsiz). Release build, zipaligned, v1+v2+v3 imzo bilan tasdiqlangan (Android 6.0–15+). Agar telefonda eski WiPlay Reversi Bot o‘rnatilgan bo‘lsa, avval uni o‘chiring."
+            gh release create v1.4 WiPlay-Reversi-Bot-v1.4.apk \
+              --title "WiPlay Reversi Bot v1.4" \
+              --notes "Yangi package ID (\`com.alinbu.wiplaybot.app\`) — eski versiya bilan imzo ziddiyatisiz o‘rnatiladi. \`minSdk 21\` (Android 5.0+), \`targetSdk 34\`, zipaligned, v1+v2+v3 imzo."
           fi

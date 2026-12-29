@@ -7,11 +7,11 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.alinbu.wiplaybot'
-        minSdk 23
-        targetSdk 35
-        versionCode 4
-        versionName '1.3'
+        applicationId 'com.alinbu.wiplaybot.app'
+        minSdk 21
+        targetSdk 34
+        versionCode 5
+        versionName '1.4'
     }
 
     buildTypes {
