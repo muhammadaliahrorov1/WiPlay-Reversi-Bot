@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">WiPlay Reversi Bot</string>
-    <string name="accessibility_description">WiPlay Reversi yordamchisi</string>
+    <string name="app_subtitle">Reversi o‘yini va aqlli AI yordamchisi</string>
+    <string name="accessibility_description">WiPlay Reversi Bot yordamchi xizmati</string>
 </resources>
