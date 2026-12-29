@@ -5,6 +5,9 @@ on:
     branches: [ "main" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -54,8 +57,14 @@ jobs:
           "$BUILD_TOOLS/zipalign" -c -v 4 "$FINAL" | tail -n 5
           "$BUILD_TOOLS/apksigner" verify --verbose "$FINAL"
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: WiPlay-Reversi-Bot-APK
           path: WiPlay-Reversi-Bot.apk
+
+      - name: Publish APK to GitHub Release v1.3
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.3 WiPlay-Reversi-Bot.apk --clobber
